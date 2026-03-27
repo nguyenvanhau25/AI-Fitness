@@ -2,7 +2,6 @@ package com.fitness.userservice.map;
 
 import com.fitness.userservice.dto.UserResponse;
 import com.fitness.userservice.model.User;
-import org.springframework.context.annotation.Bean;
 
 
 public class UserMapping {

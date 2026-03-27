@@ -8,13 +8,14 @@ import com.fitness.userservice.repository.UserRepository;
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.jspecify.annotations.Nullable;
 
 import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
-
+@Slf4j
 public class UserService {
 
     private final UserRepository userRepository;
@@ -42,5 +43,10 @@ public class UserService {
         User user = userRepository.findById(id).orElse(null);
         UserResponse userResponse = UserMapping.convertToResponse(user);
         return userResponse;
+    }
+
+    public @Nullable Boolean exitsByUserId(String userId) {
+        log.info("user validation api for userId: {}", userId);
+        return userRepository.existsById(userId);
     }
 }
